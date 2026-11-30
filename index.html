@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi blog de estilo de vida</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6F4;--ink:#2A1F2D;--mut:#5A4B52;--acc:#B5446E;--acct:#8E3558;--soft:#F3E3E8;--card:#fff;--line:#E8D9DE;--p1:#EBD3DA;--p2:#F3E0CF;--p3:#D9E6E0;--p4:#E4D9EC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1519;--ink:#F4EAEE;--mut:#C9B8BF;--acc:#C4527C;--acct:#F0A3BF;--soft:#2A2026;--card:#251D22;--line:#3A2E35;--p1:#4A3039;--p2:#4A3A2E;--p3:#2E4038;--p4:#3A3248;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1519;--ink:#F4EAEE;--mut:#C9B8BF;--acc:#C4527C;--acct:#F0A3BF;--soft:#2A2026;--card:#251D22;--line:#3A2E35;--p1:#4A3039;--p2:#4A3A2E;--p3:#2E4038;--p4:#3A3248;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}a:hover{color:var(--acct)}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+header.w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:24px;padding-bottom:24px}
+nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;font-weight:500}
+.logo{font-size:28px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acct);font-weight:600}
+.hero{padding:40px 24px 56px}.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:12px 0 16px}
+.hero p{font-size:18px;line-height:1.6;color:var(--mut);max-width:520px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:64px}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.ph{aspect-ratio:4/3;border-radius:12px;background:var(--p1);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mut);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:24px;margin:10px 0 8px;line-height:1.2;font-weight:400}.card p{margin:0;color:var(--mut);line-height:1.55;font-size:15px}
+.art{max-width:720px;margin:0 auto;padding:16px 24px 72px}.art h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:10px 0}
+.art p{font-size:17px;line-height:1.75;margin:0 0 18px}.meta{color:var(--mut);font-size:14px;margin-bottom:24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:0;font:600 14px Inter,sans-serif;color:#fff;background:var(--acc);cursor:pointer}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.bar{background:var(--soft);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;position:sticky;top:0;z-index:5}
+.bar b{margin-right:6px}
+footer.w{border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--mut)}
+.ed{outline:1px dashed var(--acc);outline-offset:4px;border-radius:4px;cursor:text}.ed:focus{outline:2px solid var(--acc)}
+.body{white-space:pre-wrap;font-size:17px;line-height:1.75;min-height:2em}
+.bar input,.meta select,.meta input,.lg input[type=password]{font:14px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.lg{display:grid;gap:14px;max-width:460px}.lg input[type=password]{font-size:16px;padding:12px}.lg label{font-size:14px;color:var(--mut)}
+.err{color:#d6455d;font-size:14px;min-height:1.2em}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px;z-index:20}.md{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:560px;display:grid;gap:10px}.md h2{margin:0 0 4px;font-size:26px}.md small{color:var(--mut)}.mi{display:flex;gap:8px;align-items:center}.mi input,.md select,.md>input{flex:1;min-width:0;font:15px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.mi button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:600 13px Inter,sans-serif}
+#cnt{text-align:center;padding:0 24px 24px}.md textarea{font:13px ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:90px;resize:vertical}
+.adm{opacity:.45;font-size:12px}
+</style></head>
+<body>
+<div id="root"></div>
+<div id="cnt"></div>
+<script type="application/json" id="data">{"site":{"name":"[TU NOMBRE]","badge":"Blog de estilo de vida","tag":"Mi vida, contada sin filtros","sub":"Rutinas, outfits, lugares y todo lo que no cabe en un video de TikTok.","counter":"\u003cscript id=\"_waung5\">var _wau = _wau || []; _wau.push([\"dynamic\", \"tm8wp5dkjw\", \"ng5\", \"c4302bffffff\", \"small\"]);\u003c/script>\u003cscript async src=\"//waust.at/d.js\">\u003c/script>"},"cats":["Mi día a día","Moda y belleza","Viajes y salidas","Consejos"],"posts":[{"id":"p1","t":"Mi rutina de mañana","c":0,"d":"2026-11-29","img":"","b":"[Escribe aquí tu publicación. Separa los párrafos con una línea en blanco.]"},{"id":"p2","t":"Mis 5 outfits favoritos de la semana","c":1,"d":"2026-11-28","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p3","t":"Un día conmigo en [tu ciudad]","c":2,"d":"2026-11-27","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p4","t":"Lo que aprendí de [tema]","c":3,"d":"2026-11-26","img":"","b":"[Escribe aquí tu publicación.]"}],"pages":{"sobre-mi":{"t":"Sobre mí","b":"Hola, soy [TU NOMBRE].\n\n[Cuenta aquí quién eres y de qué trata tu blog.]"},"contacto":{"t":"Contacto","b":"[Escribe aquí tu correo y tus redes, por ejemplo TikTok @tuusuario.]"},"privacidad":{"t":"Política de privacidad","b":"[Pega aquí tu política de privacidad.]"},"aviso-legal":{"t":"Aviso legal","b":"[Pega aquí tu aviso legal.]"},"cookies":{"t":"Política de cookies","b":"[Pega aquí tu política de cookies.]"}}}</script>
+<script>
+/* ====== CONFIGURACIÓN ======
+   En GitHub Pages (usuario.github.io/repositorio) se detecta solo.
+   Si usas dominio propio, rellena owner y repo. */
+const CFG={owner:'',repo:'',file:'index.html'};
+const CORE=['sobre-mi','contacto','privacidad','aviso-legal','cookies'];
+
+const S=JSON.parse(document.getElementById('data').textContent);
+let admin=false,tok='',br='main',R=null,msg='',isDirty=false;const prev={};
+const $=s=>document.querySelector(s);
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const n in a||{}){if(n==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else e.setAttribute(n,a[n])}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e};
+const A=(href,x,c)=>h('a',{href:'#'+href,class:c||''},x);
+const route=()=>location.hash.slice(1)||'inicio';
+const setMsg=t=>{msg=t;const s=$('#st');if(s)s.textContent=t};
+const dirty=()=>{isDirty=true;setMsg('Cambios sin guardar')};
+const src=u=>prev[u]||u;
+addEventListener('beforeunload',e=>{if(admin&&isDirty){e.preventDefault();e.returnValue=''}});
+
+/* ---- GitHub ---- */
+function repoInfo(){let o=CFG.owner,r=CFG.repo;
+ if((!o||!r)&&location.hostname.endsWith('.github.io')){o=location.hostname.split('.')[0];const seg=location.pathname.split('/')[1];r=(seg&&seg!==CFG.file)?seg:o+'.github.io'}
+ return o&&r?{o,r}:null}
+const api=(p,o={})=>fetch('https://api.github.com'+p,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok,'Content-Type':'application/json'}});
+async function verify(){R=repoInfo();if(!R)throw new Error('norepo');
+ const r=await api(`/repos/${R.o}/${R.r}`);if(!r.ok)throw new Error('auth');
+ const j=await r.json();if(j.permissions&&j.permissions.push===false)throw new Error('perm');
+ br=j.default_branch||'main';return true}
+const bytesB64=b=>{let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(x)};
+const b64=s=>bytesB64(new TextEncoder().encode(s));
+async function shrink(f){const bm=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+
+/* ---- editor ---- */
+function E(tag,attrs,get,set,multi){const e=h(tag,attrs,get());if(admin){try{e.contentEditable='plaintext-only'}catch(_){}if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.classList.add('ed');e.addEventListener('input',()=>{set(multi?e.innerText:e.innerText.replace(/\n/g,' '));dirty()});if(!multi)e.addEventListener('keydown',x=>{if(x.key==='Enter')x.preventDefault()})}return e}
+function pick(p){if(!admin)return;const i=h('input',{type:'file',accept:'image/*'});i.addEventListener('change',async()=>{const x=i.files[0];if(!x)return;setMsg('Subiendo foto…');
+ try{const blob=await shrink(x);const path='img/'+Date.now()+'.jpg';
+  const r=await api(`/repos/${R.o}/${R.r}/contents/${path}`,{method:'PUT',body:JSON.stringify({message:'Subir foto',content:bytesB64(new Uint8Array(await blob.arrayBuffer())),branch:br})});
+  if(!r.ok)throw 0;prev[path]=URL.createObjectURL(blob);p.img=path;dirty();render()}catch(_){setMsg('No se pudo subir la foto')}});i.click()}
+function sure(label,fn){return h('button',{class:'btn o',on:{click:function(){if(this.dataset.s){fn()}else{this.dataset.s=1;this.textContent='¿Seguro? Confirmar'}}}},label)}
+
+function card(p){const ex=p.b.length>130?p.b.slice(0,130)+'…':p.b;
+return h('article',{class:'card'},A('entrada-'+p.id,[h('div',{class:'ph',style:'background:var(--p'+(p.c%4+1)+')'},p.img?h('img',{src:src(p.img),alt:p.t}):'Foto de portada'),h('div',{class:'tag',style:'margin-top:14px'},S.cats[p.c]||''),h('h3',{class:'serif'},p.t),h('p',{},ex)]))}
+const sorted=()=>S.posts.slice().sort((a,b)=>b.d.localeCompare(a.d));
+
+function loginView(){
+ const err=h('div',{class:'err'});const inp=h('input',{type:'password',placeholder:'Pega aquí tu clave de administrador',autocomplete:'off','aria-label':'Clave de administrador'});
+ const rem=h('input',{type:'checkbox'});
+ const go=async()=>{const t=inp.value.trim();if(!t)return;tok=t;err.textContent='Verificando…';
+  try{await verify();admin=true;(rem.checked?localStorage:sessionStorage).setItem('tk',tok);location.hash='inicio';render()}
+  catch(e){tok='';err.textContent=e.message==='norepo'?'No pude detectar el repositorio. Rellena CFG.owner y CFG.repo en el código.':e.message==='perm'?'Esa clave no tiene permiso de escritura en este repositorio.':'Clave incorrecta o sin acceso a este repositorio.'}};
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+ return h('main',{class:'art'},h('h1',{class:'serif'},'Acceso de administración'),h('div',{class:'lg'},inp,h('label',{},rem,' Recordar en este dispositivo'),h('button',{class:'btn',on:{click:go}},'Entrar'),err))}
+
+function view(r){let m;
+if(r==='admin')return admin?view('inicio'):loginView();
+if(r==='inicio')return h('main',{},h('section',{class:'w hero'},E('div',{class:'tag'},()=>S.site.badge,v=>S.site.badge=v),E('h1',{class:'serif'},()=>S.site.tag,v=>S.site.tag=v),E('p',{},()=>S.site.sub,v=>S.site.sub=v)),h('section',{class:'w'},h('div',{class:'grid'},sorted().map(card))));
+if(m=r.match(/^categoria-(\d+)$/)){const i=+m[1];if(i<S.cats.length)return h('main',{class:'w'},E('h1',{class:'serif',style:'font-size:44px;margin:16px 0 28px;font-weight:400'},()=>S.cats[i]||'',v=>S.cats[i]=v),h('div',{class:'grid'},sorted().filter(p=>p.c===i).map(card)))}
+if(m=r.match(/^entrada-(.+)$/)){const p=S.posts.find(x=>x.id===m[1]);if(p){
+let meta;if(admin){const s=h('select',{on:{change:e=>{p.c=+e.target.value;dirty();render()}}},S.cats.map((c,i)=>h('option',{value:i},c)));s.value=p.c;meta=h('div',{class:'meta'},s,' ',h('input',{type:'date',value:p.d,on:{change:e=>{p.d=e.target.value||p.d;dirty()}}}),' ',p.img?h('button',{class:'btn o',on:{click:()=>{p.img='';dirty();render()}}},'Quitar foto'):'')}
+else meta=h('div',{class:'meta'},(S.cats[p.c]||'')+' · '+new Date(p.d+'T12:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}));
+return h('main',{class:'art'},A('inicio','← Volver','tag'),E('h1',{class:'serif'},()=>p.t,v=>p.t=v),meta,
+(p.img||admin)?h('div',{class:'ph',style:'margin-bottom:24px;aspect-ratio:16/10'+(admin?';cursor:pointer':''),on:{click:()=>pick(p)}},p.img?h('img',{src:src(p.img),alt:p.t}):(admin?'Toca aquí para subir tu foto':'')):'',
+E('div',{class:'body'},()=>p.b,v=>p.b=v,true))}}
+if(S.pages[r]){const g=S.pages[r];return h('main',{class:'art'},E('h1',{class:'serif'},()=>g.t,v=>g.t=v),E('div',{class:'body'},()=>g.b,v=>g.b=v,true))}
+return view('inicio')}
+
+const label=k=>{const m=k.match(/^categoria-(\d+)$/);if(m)return S.cats[+m[1]]??null;return S.pages[k]?S.pages[k].t:null};
+function menuKeys(){if(!S.menu)S.menu=[...S.cats.map((c,i)=>'categoria-'+i),'sobre-mi',...Object.keys(S.pages).filter(k=>!CORE.includes(k)),'contacto'];return S.menu.filter(k=>label(k)!==null)}
+function setLabel(k,v){const m=k.match(/^categoria-(\d+)$/);if(m)S.cats[+m[1]]=v;else if(S.pages[k])S.pages[k].t=v}
+function openMenu(){const old=$('#mnu');if(old)old.remove();
+ const keys=menuKeys();S.menu=keys.slice();
+ const mv=(i,d)=>{const a=S.menu.slice(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];S.menu=a;dirty();render();openMenu()};
+ const rows=keys.map((k,i)=>h('div',{class:'mi'},
+  h('input',{value:label(k),'aria-label':'Nombre del enlace',on:{input:e=>{setLabel(k,e.target.value);dirty()},change:()=>{render();openMenu()}}}),
+  h('button',{title:'Subir',on:{click:()=>mv(i,-1)}},'↑'),h('button',{title:'Bajar',on:{click:()=>mv(i,1)}},'↓'),
+  h('button',{title:'Quitar del menú',on:{click:()=>{S.menu=S.menu.filter(x=>x!==k);dirty();render();openMenu()}}},'Quitar')));
+ const hidden=[...S.cats.map((c,i)=>'categoria-'+i),...Object.keys(S.pages)].filter(k=>!S.menu.includes(k));
+ const sel=hidden.length?h('select',{on:{change:e=>{if(e.target.value){S.menu.push(e.target.value);dirty();render();openMenu()}}}},h('option',{value:''},'+ Agregar enlace al menú…'),hidden.map(k=>h('option',{value:k},label(k)))):'';
+ const ov=h('div',{class:'ov',id:'mnu',on:{click:e=>{if(e.target===ov)ov.remove()}}},h('div',{class:'md'},
+  h('h2',{class:'serif'},'Editar menú'),h('small',{},'Cambia el nombre del blog, renombra, reordena, quita o agrega enlaces. Recuerda pulsar Guardar cambios.'),
+  h('input',{value:S.site.name,placeholder:'Nombre del blog','aria-label':'Nombre del blog',on:{input:e=>{S.site.name=e.target.value;dirty()},change:()=>{render();openMenu()}}}),
+  rows,sel,h('small',{},'Código del contador de visitas (opcional; pega aquí el código de whos.amung.us):'),h('textarea',{rows:4,'aria-label':'Código del contador',on:{input:e=>{S.site.counter=e.target.value;dirty()}}},S.site.counter||''),h('button',{class:'btn',on:{click:()=>ov.remove()}},'Listo')));
+ document.body.append(ov)}
+function loadCounter(){const c=$('#cnt');if(!c||!S.site.counter)return;const t=document.createElement('template');t.innerHTML=S.site.counter;t.content.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.text=o.textContent;o.replaceWith(n)});c.replaceChildren(t.content)}
+function shell(r){const pl=k=>S.pages[k]?A(k,S.pages[k].t):null;
+const custom=Object.keys(S.pages).filter(k=>!CORE.includes(k));
+let bar='';
+if(admin){const btns=[h('button',{class:'btn o',on:{click:openMenu}},'Editar menú'),
+ h('button',{class:'btn o',on:{click:()=>{const p={id:'p'+Date.now(),t:'Título de tu entrada',c:0,d:new Date().toISOString().slice(0,10),img:'',b:'[Escribe aquí tu entrada.]'};S.posts.push(p);dirty();location.hash='entrada-'+p.id}}},'Nueva entrada'),
+ h('button',{class:'btn o',on:{click:()=>{const k='pagina-'+Date.now().toString(36);menuKeys();S.pages[k]={t:'Nueva página',b:'[Escribe aquí el contenido.]'};S.menu.push(k);dirty();location.hash=k}}},'Nueva página'),
+ h('button',{class:'btn o',on:{click:()=>{menuKeys();S.cats.push('Nueva categoría');S.menu.push('categoria-'+(S.cats.length-1));dirty();location.hash='categoria-'+(S.cats.length-1)}}},'Nueva categoría')];
+ let m;
+ if(/^entrada-/.test(r))btns.push(sure('Eliminar entrada',()=>{S.posts=S.posts.filter(p=>p.id!==r.slice(8));dirty();location.hash='inicio'}));
+ if(S.pages[r])btns.push(sure('Eliminar página',()=>{delete S.pages[r];dirty();location.hash='inicio'}));
+ if((m=r.match(/^categoria-(\d+)$/))&&S.cats.length>1&&+m[1]<S.cats.length)btns.push(sure('Eliminar categoría',()=>{const i=+m[1];menuKeys();S.menu=S.menu.filter(x=>x!=='categoria-'+i).map(x=>{const q=x.match(/^categoria-(\d+)$/);return q&&+q[1]>i?'categoria-'+(+q[1]-1):x});S.cats.splice(i,1);S.posts.forEach(p=>{if(p.c===i)p.c=0;else if(p.c>i)p.c--});dirty();location.hash='inicio'}));
+ bar=h('div',{class:'bar'},h('b',{},'Modo administración: toca cualquier texto para editarlo'),
+ h('input',{value:S.site.name,placeholder:'Nombre del blog','aria-label':'Nombre del blog',on:{input:e=>{S.site.name=e.target.value;dirty()},change:()=>render()}}),
+ btns,h('button',{class:'btn',on:{click:save}},'Guardar cambios'),
+ h('button',{class:'btn o',on:{click:()=>{sessionStorage.removeItem('tk');localStorage.removeItem('tk');location.hash='inicio';location.reload()}}},'Salir'),h('span',{id:'st'},msg))}
+return [bar,h('header',{class:'w'},A('inicio',S.site.name,'logo serif'),h('nav',{},A('inicio','Inicio'),menuKeys().map(k=>A(k,label(k))))),view(r),
+h('footer',{class:'w'},h('span',{},'© 2026 '+S.site.name),h('nav',{},pl('aviso-legal'),pl('privacidad'),pl('cookies'),pl('contacto'),admin?'':h('a',{href:'#admin',class:'adm'},'Admin')))]}
+
+function render(){$('#root').replaceChildren(...shell(route()))}
+
+async function save(){setMsg('Guardando…');
+try{const f=encodeURIComponent(CFG.file);
+ const g=await api(`/repos/${R.o}/${R.r}/contents/${f}?ref=${br}`);if(!g.ok)throw 0;const sha=(await g.json()).sha;
+ const c=document.documentElement.cloneNode(true);
+ c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+ c.querySelector('#root').replaceChildren();c.querySelector('#cnt').replaceChildren();
+ const p=await api(`/repos/${R.o}/${R.r}/contents/${f}`,{method:'PUT',body:JSON.stringify({message:'Actualizar blog',content:b64('<!doctype html>\n'+c.outerHTML),sha,branch:br})});
+ if(!p.ok)throw 0;isDirty=false;setMsg('¡Guardado! Se verá publicado en aprox. 1 minuto.')}
+catch(e){setMsg('No se pudo guardar. Intenta de nuevo.')}}
+
+render();addEventListener('hashchange',()=>{render();scrollTo(0,0)});if(!(sessionStorage.getItem('tk')||localStorage.getItem('tk')))loadCounter();
+(async()=>{const t=sessionStorage.getItem('tk')||localStorage.getItem('tk');if(!t)return;tok=t;
+ try{await verify();admin=true;render()}catch(e){tok='';sessionStorage.removeItem('tk');localStorage.removeItem('tk')}})();
+</script>
+</body></html>
