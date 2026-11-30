@@ -37,11 +37,13 @@ footer.w{border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px;d
 .lg{display:grid;gap:14px;max-width:460px}.lg input[type=password]{font-size:16px;padding:12px}.lg label{font-size:14px;color:var(--mut)}
 .err{color:#d6455d;font-size:14px;min-height:1.2em}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px;z-index:20}.md{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:560px;display:grid;gap:10px}.md h2{margin:0 0 4px;font-size:26px}.md small{color:var(--mut)}.mi{display:flex;gap:8px;align-items:center}.mi input,.md select,.md>input{flex:1;min-width:0;font:15px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.mi button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:600 13px Inter,sans-serif}
+#cnt{text-align:center;padding:0 24px 24px}.md textarea{font:13px ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:90px;resize:vertical}
 .adm{opacity:.45;font-size:12px}
 </style></head>
 <body>
 <div id="root"></div>
-<script type="application/json" id="data">{"site":{"name":"[JOHANA BRADA]","badge":"Blog de estilo de vida","tag":"Mi vida, contada sin filtros","sub":"Rutinas, outfits, lugares y todo lo que no cabe en un video de TikTok."},"cats":["Mi día a día","Moda y belleza","Viajes y salidas","Consejos"],"posts":[{"id":"p1","t":"Mi rutina de mañana","c":0,"d":"2026-11-29","img":"","b":"[Escribe aquí tu publicación. Separa los párrafos con una línea en blanco.]"},{"id":"p2","t":"Mis 5 outfits favoritos de la semana","c":1,"d":"2026-11-28","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p3","t":"Un día conmigo en [tu ciudad]","c":2,"d":"2026-11-27","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p4","t":"Lo que aprendí de [tema]","c":3,"d":"2026-11-26","img":"","b":"[Escribe aquí tu publicación.]"}],"pages":{"sobre-mi":{"t":"Sobre mí","b":"Hola, soy [TU NOMBRE].\n\n[Cuenta aquí quién eres y de qué trata tu blog.]"},"contacto":{"t":"Contacto","b":"[Escribe aquí tu correo y tus redes, por ejemplo TikTok @tuusuario.]"},"privacidad":{"t":"Política de privacidad","b":"[Pega aquí tu política de privacidad.]"},"aviso-legal":{"t":"Aviso legal","b":"[Pega aquí tu aviso legal.]"},"cookies":{"t":"Política de cookies","b":"[Pega aquí tu política de cookies.]"}},"menu":["categoria-0","categoria-1","categoria-2","categoria-3","sobre-mi","contacto"]}</script>
+<div id="cnt"></div>
+<script type="application/json" id="data">{"site":{"name":"[TU NOMBRE]","badge":"Blog de estilo de vida","tag":"Mi vida, contada sin filtros","sub":"Rutinas, outfits, lugares y todo lo que no cabe en un video de TikTok.","counter":"\u003cscript id=\"_waung5\">var _wau = _wau || []; _wau.push([\"dynamic\", \"tm8wp5dkjw\", \"ng5\", \"c4302bffffff\", \"small\"]);\u003c/script>\u003cscript async src=\"//waust.at/d.js\">\u003c/script>"},"cats":["Mi día a día","Moda y belleza","Viajes y salidas","Consejos"],"posts":[{"id":"p1","t":"Mi rutina de mañana","c":0,"d":"2026-11-29","img":"","b":"[Escribe aquí tu publicación. Separa los párrafos con una línea en blanco.]"},{"id":"p2","t":"Mis 5 outfits favoritos de la semana","c":1,"d":"2026-11-28","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p3","t":"Un día conmigo en [tu ciudad]","c":2,"d":"2026-11-27","img":"","b":"[Escribe aquí tu publicación.]"},{"id":"p4","t":"Lo que aprendí de [tema]","c":3,"d":"2026-11-26","img":"","b":"[Escribe aquí tu publicación.]"}],"pages":{"sobre-mi":{"t":"Sobre mí","b":"Hola, soy [TU NOMBRE].\n\n[Cuenta aquí quién eres y de qué trata tu blog.]"},"contacto":{"t":"Contacto","b":"[Escribe aquí tu correo y tus redes, por ejemplo TikTok @tuusuario.]"},"privacidad":{"t":"Política de privacidad","b":"[Pega aquí tu política de privacidad.]"},"aviso-legal":{"t":"Aviso legal","b":"[Pega aquí tu aviso legal.]"},"cookies":{"t":"Política de cookies","b":"[Pega aquí tu política de cookies.]"}}}</script>
 <script>
 /* ====== CONFIGURACIÓN ======
    En GitHub Pages (usuario.github.io/repositorio) se detecta solo.
@@ -122,8 +124,9 @@ function openMenu(){const old=$('#mnu');if(old)old.remove();
  const ov=h('div',{class:'ov',id:'mnu',on:{click:e=>{if(e.target===ov)ov.remove()}}},h('div',{class:'md'},
   h('h2',{class:'serif'},'Editar menú'),h('small',{},'Cambia el nombre del blog, renombra, reordena, quita o agrega enlaces. Recuerda pulsar Guardar cambios.'),
   h('input',{value:S.site.name,placeholder:'Nombre del blog','aria-label':'Nombre del blog',on:{input:e=>{S.site.name=e.target.value;dirty()},change:()=>{render();openMenu()}}}),
-  rows,sel,h('button',{class:'btn',on:{click:()=>ov.remove()}},'Listo')));
+  rows,sel,h('small',{},'Código del contador de visitas (opcional; pega aquí el código de whos.amung.us):'),h('textarea',{rows:4,'aria-label':'Código del contador',on:{input:e=>{S.site.counter=e.target.value;dirty()}}},S.site.counter||''),h('button',{class:'btn',on:{click:()=>ov.remove()}},'Listo')));
  document.body.append(ov)}
+function loadCounter(){const c=$('#cnt');if(!c||!S.site.counter)return;const t=document.createElement('template');t.innerHTML=S.site.counter;t.content.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.text=o.textContent;o.replaceWith(n)});c.replaceChildren(t.content)}
 function shell(r){const pl=k=>S.pages[k]?A(k,S.pages[k].t):null;
 const custom=Object.keys(S.pages).filter(k=>!CORE.includes(k));
 let bar='';
@@ -149,14 +152,13 @@ try{const f=encodeURIComponent(CFG.file);
  const g=await api(`/repos/${R.o}/${R.r}/contents/${f}?ref=${br}`);if(!g.ok)throw 0;const sha=(await g.json()).sha;
  const c=document.documentElement.cloneNode(true);
  c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
- c.querySelector('#root').replaceChildren();
+ c.querySelector('#root').replaceChildren();c.querySelector('#cnt').replaceChildren();
  const p=await api(`/repos/${R.o}/${R.r}/contents/${f}`,{method:'PUT',body:JSON.stringify({message:'Actualizar blog',content:b64('<!doctype html>\n'+c.outerHTML),sha,branch:br})});
  if(!p.ok)throw 0;isDirty=false;setMsg('¡Guardado! Se verá publicado en aprox. 1 minuto.')}
 catch(e){setMsg('No se pudo guardar. Intenta de nuevo.')}}
 
-render();addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();addEventListener('hashchange',()=>{render();scrollTo(0,0)});if(!(sessionStorage.getItem('tk')||localStorage.getItem('tk')))loadCounter();
 (async()=>{const t=sessionStorage.getItem('tk')||localStorage.getItem('tk');if(!t)return;tok=t;
  try{await verify();admin=true;render()}catch(e){tok='';sessionStorage.removeItem('tk');localStorage.removeItem('tk')}})();
 </script>
-
 </body></html>
