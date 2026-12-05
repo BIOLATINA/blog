@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Biografías de influencers, cantantes y creadores de contenido de Latinoamérica: quiénes son, de dónde vienen y cómo llegaron a la fama.">
 <title>BIO LATINA</title>
+<meta name="google-adsense-account" content="ca-pub-6867675746029157">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6867675746029157" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FBF6F4;--ink:#2A1F2D;--mut:#5A4B52;--acc:#B5446E;--acct:#8E3558;--soft:#F3E3E8;--card:#fff;--line:#E8D9DE;--p1:#EBD3DA;--p2:#F3E0CF;--p3:#D9E6E0;--p4:#E4D9EC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -160,7 +162,7 @@ try{const f=encodeURIComponent(CFG.file);
  const c=document.documentElement.cloneNode(true);
  c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
  c.querySelector('#root').replaceChildren();c.querySelector('#cnt').replaceChildren();
- let first=true;[...c.querySelector('head').children].forEach(e=>{const t=e.tagName;if(t==='META'||t==='TITLE')return;if(t==='LINK'&&/fonts\.googleapis\.com/.test(e.getAttribute('href')||''))return;if(t==='STYLE'&&first){first=false;return}e.remove()});
+ let first=true,ads=false;[...c.querySelector('head').children].forEach(e=>{const t=e.tagName;if(t==='META'||t==='TITLE')return;if(t==='SCRIPT'&&!ads&&/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(e.getAttribute('src')||'')){ads=true;return}if(t==='LINK'&&/fonts\.googleapis\.com/.test(e.getAttribute('href')||''))return;if(t==='STYLE'&&first){first=false;return}e.remove()});
  [...c.querySelector('body').children].forEach(e=>{if(['root','cnt','data'].includes(e.id))return;if(e.tagName==='SCRIPT'&&!e.src&&!e.id)return;e.remove()});
  const p=await api(`/repos/${R.o}/${R.r}/contents/${f}`,{method:'PUT',body:JSON.stringify({message:'Actualizar blog',content:b64('<!doctype html>\n'+c.outerHTML),sha,branch:br})});
  if(!p.ok)throw 0;isDirty=false;setMsg('¡Guardado! Se verá publicado en aprox. 1 minuto.')}
